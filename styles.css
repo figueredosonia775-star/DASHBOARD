@@ -1,0 +1,131 @@
+/* --- ESTILOS GENERALES --- */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#dashboard {
+    background: white;
+    width: 100%;
+    max-width: 900px;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 20px;
+}
+
+h1 { margin: 0; color: #2c3e50; }
+h2 { color: #34495e; font-size: 1.2rem; margin-bottom: 15px; }
+
+/* --- ESTADÍSTICAS --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    border-left: 4px solid steelblue;
+}
+
+.card span { display: block; font-size: 0.9rem; color: #64748b; margin-bottom: 5px; }
+.card strong { font-size: 1.4rem; color: #1e293b; }
+
+/* --- LISTADO --- */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid #edf2f7; }
+th { background: #f8fafc; }
+
+/* --- GRÁFICO --- */
+#grafico-container {
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    border-bottom: 2px solid #cbd5e1;
+    padding-bottom: 35px; /* Espacio para las etiquetas de nombres */
+    margin-bottom: 20px;
+}
+
+#grafico {
+    display: flex;
+    align-items: flex-end; /* Alinea las barras al fondo */
+    height: 100%;         /* Importante: da altura para que los % de las barras funcionen */
+}
+
+.barra {
+    width: 40px;
+    background: steelblue;
+    margin: 5px;
+    display: inline-block;
+    transition: 0.5s;
+    position: relative;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.barra:hover { background: #4682b4cc; }
+
+/* --- BOTÓN --- */
+.header-actions { margin-bottom: 20px; width: 100%; max-width: 900px; text-align: right; }
+.btn-print {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.btn-print:hover { background: #059669; }
+
+/* --- CONFIGURACIÓN DE IMPRESIÓN --- */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    #dashboard, #dashboard * {
+        visibility: visible;
+    }
+
+    #dashboard {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+}
+
+/* Estilos para las etiquetas de las barras del gráfico */
+.barra small {
+    color: #333; /* Color oscuro para que sea visible sobre el fondo claro */
+    font-size: 0.75rem;
+}

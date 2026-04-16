@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Rendimiento Escolar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="header-actions no-print">
+        <button onclick="imprimir()" class="btn-print">Exportar a PDF</button>
+    </div>
+
+    <div id="dashboard" class="dashboard-container">
+        <header>
+            <h1>Dashboard de Rendimiento Escolar</h1>
+            <p>Análisis de desempeño académico - Periodo 2024</p>
+        </header>
+
+        <section id="stats-container" class="stats-grid">
+            <!-- Renderizado dinámico de estadísticas -->
+        </section>
+
+        <div class="main-content">
+            <section class="table-section">
+                <h2>Listado de Alumnos</h2>
+                <div id="lista-alumnos"></div>
+            </section>
+
+            <section class="chart-section">
+                <h2>Visualización de Notas</h2>
+                <div id="grafico-container">
+                    <div id="grafico"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
